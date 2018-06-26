@@ -1,13 +1,13 @@
 {
   "name": "google-map-react",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "isomorphic google map react component, allows render react components on the google map",
   "main": "lib/index",
   "scripts": {
-    "build:lib": "babel ./src -d lib",
-    "build:umd": "webpack src/index_umd.js dist/GoogleMapReact.js --config webpack.config.dev.js",
-    "build:umd:min": "webpack src/index_umd.js dist/GoogleMapReact.min.js --config webpack.config.prod.js",
-    "build": "yarn run build:lib && yarn run build:umd && yarn run build:umd:min",
+    "build:lib": "node init && babel ./src -d lib",
+    "build:umd": "node init && webpack src/index_umd.js dist/GoogleMapReact.js --config webpack.config.dev.js",
+    "build:umd:min": "node init && webpack src/index_umd.js dist/GoogleMapReact.min.js --config webpack.config.prod.js",
+    "build": "node init && yarn run build:lib && yarn run build:umd && yarn run build:umd:min",
     "clean": "rimraf lib dist",
     "prepublish": "yarn run clean && yarn run build",
     "format": "prettier --trailing-comma es5 --single-quote --write 'src/**/*.js' 'src/**/*.js'",
@@ -16,7 +16,7 @@
     "lint:dev": "eslint develop",
     "test": "NODE_ENV=eee mocha --compilers js:babel-register --recursive --require babel-polyfill",
     "test:watch": "NODE_ENV=eee mocha --compilers js:babel-register --recursive  --require babel-polyfill --watch",
-    "start": "kotatsu serve --port 4000 --config ./develop/config/index.babel.js --presets es2015,stage-0,react,react-hmre ./develop/Main.js",
+    "start": "node init && kotatsu serve --port 4000 --config ./develop/config/index.babel.js --presets es2015,stage-0,react,react-hmre ./develop/Main.js",
     "precommit": "lint-staged"
   },
   "repository": {
